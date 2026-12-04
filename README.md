@@ -16,6 +16,7 @@
 - 框架：MyBatis、MyBatis-Plus、tk.mybatis、MyBatis-Flex、Hibernate、JdbcTemplate、原生 JDBC
 - Java：兼容 JDK 8 / 11 / 17 / 21
 - 许可证：Apache-2.0
+- 市场状态：社区登记 [PR #481](https://github.com/l0ng-ai/openidea-plugins/pull/481) 已合并，官方索引发布中
 
 能力与安装细节见 [插件说明](sql-trace/README.md)。
 

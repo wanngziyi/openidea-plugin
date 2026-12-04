@@ -16,6 +16,7 @@ A collection of plugins for [OpenIDEA](https://github.com/l0ng-ai/openidea). Eac
 - Frameworks: MyBatis, MyBatis-Plus, tk.mybatis, MyBatis-Flex, Hibernate, JdbcTemplate, and plain JDBC
 - Java: validated with JDK 8 / 11 / 17 / 21
 - License: Apache-2.0
+- Marketplace: community registry [PR #481](https://github.com/l0ng-ai/openidea-plugins/pull/481) is merged; the official index is being published
 
 See the [plugin guide](sql-trace/README.en.md) for capabilities and installation details.
 

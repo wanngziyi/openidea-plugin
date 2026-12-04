@@ -54,7 +54,7 @@ The Agent installs driver-level probes during application startup and publishes 
 
 ### OpenIDEA Marketplace
 
-The initial Marketplace submission has not been submitted yet. Once listed, install it from **Settings → Plugins → Marketplace**.
+The initial Marketplace registration has been merged and the official index is being published. Once available, install it from **Settings → Plugins → Marketplace**.
 
 ### Local package
 
