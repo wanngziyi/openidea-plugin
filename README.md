@@ -1,27 +1,60 @@
-# OpenIDEA 插件集合
+# OpenIDEA Plugins
 
-本仓库用于存放各个 OpenIDEA 插件，每个插件使用独立子目录，分别维护源码、构建配置、测试和文档。
+简体中文 | [English](README.en.md)
 
-## 插件索引
+面向 [OpenIDEA](https://github.com/l0ng-ai/openidea) 的插件集合。每个插件使用独立子目录，分别维护源码、构建配置、测试和发布资源。
 
-| 目录 | 插件 | 功能 | 开发说明 |
-| --- | --- | --- | --- |
-| `sql-trace/` | SQL Trace（`aohan.sql-trace`） | 独立 SQL 面板；通过 JDBC Agent 查看 MySQL / PostgreSQL 的 SQL、参数、耗时和异常 | [SQL 插件 README](sql-trace/README.md) |
+## 插件
 
-## 开发入口
+### SQL Trace
 
-构建和测试命令在对应插件目录内执行。SQL 插件示例：
+[SQL Trace](sql-trace/README.md) 是一个运行时 JDBC SQL 追踪插件。它通过 Java Agent 采集应用实际调用 JDBC 驱动时执行的 SQL 模板、绑定参数、耗时、异常和批处理信息，并在 OpenIDEA 的独立面板中展示。
+
+- 插件 ID：`aohan.sql-trace`
+- 当前版本：`0.1.0`（开发阶段）
+- 数据库：MySQL、PostgreSQL
+- 框架：MyBatis、MyBatis-Plus、tk.mybatis、MyBatis-Flex、Hibernate、JdbcTemplate、原生 JDBC
+- Java：兼容 JDK 8 / 11 / 17 / 21
+- 许可证：Apache-2.0
+
+能力与安装细节见 [插件说明](sql-trace/README.md)。
+
+## 仓库结构
+
+```text
+.
+└── sql-trace/
+    ├── src/                 # Rust / WASM 插件主体
+    ├── web-src/             # SQL Trace Web 面板源码
+    ├── sql-agent/           # Java JDBC Agent
+    ├── integration-tests/   # 框架与 JDBC 集成测试
+    ├── scripts/             # 构建、打包和测试脚本
+    ├── vendor/              # 固定版本的 OpenIDEA Rust SDK
+    └── plugin.toml          # OpenIDEA 插件清单
+```
+
+## 开发
+
+各插件独立管理依赖和构建。SQL Trace 的构建与测试入口：
 
 ```sh
 cd sql-trace
 bash scripts/build.sh
 ```
 
-产物位于 `sql-trace/dist/`，安装方式及测试命令见插件 README。
+构建需要 Rust（`wasm32-wasip2`）、JDK、Maven 和 Node.js。生成物不会提交到 Git：
 
-## 目录约定
+```text
+sql-trace/dist/plugin.wasm
+sql-trace/agent/sql-agent.jar
+sql-trace/web/
+sql-trace/dist/aohan.sql-trace-0.1.0.oiplugin
+```
 
-- 新插件使用独立子目录，不在总目录放置某个插件专属的源码或构建配置。
-- 各插件独立管理依赖和构建产物，目前不引入共享 Cargo / npm workspace。
-- `.git/` 保留在总目录，不为子目录创建嵌套仓库。
-- 设计文档放在各插件的 `docs/design/<需求目录>/`，用该目录的 `README.md` 建立索引；通过仓库 `.git/info/exclude` 排除，不修改 `.gitignore` 排除设计文档。
+## 发布
+
+插件源码公开托管在本仓库，市场包通过 OpenIDEA 社区插件登记仓库发布。版本包需使用发布者 Ed25519 密钥签名，并附带 SHA-256 校验值。
+
+## 许可证
+
+本仓库采用 [Apache License 2.0](LICENSE)。第三方组件和固定 SDK 的来源见 [NOTICE](sql-trace/NOTICE.md)。安全问题请按 [安全策略](SECURITY.md) 私下报告。
