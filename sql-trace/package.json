@@ -1,0 +1,17 @@
+{
+  "name": "openidea-sql-trace-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5",
+    "jsdom": "^26.1.0",
+    "typescript": "5.8.3",
+    "ws": "^8.18.3"
+  }
+}

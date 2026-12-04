@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.openidea.sql.fixture</groupId><artifactId>fixtures</artifactId><version>0.1.0</version></parent>
+  <artifactId>maven-test</artifactId>
+  <properties><argLine></argLine><sqlTraceAgent></sqlTraceAgent></properties>
+  <dependencies>
+    <dependency><groupId>io.openidea.sql.fixture</groupId><artifactId>common</artifactId></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.11.4</version><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins>
+    <plugin><groupId>org.jacoco</groupId><artifactId>jacoco-maven-plugin</artifactId><version>0.8.13</version>
+      <executions><execution><goals><goal>prepare-agent</goal></goals></execution></executions>
+    </plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version>
+      <configuration><argLine>@{argLine} ${sqlTraceAgent}</argLine><forkCount>1</forkCount><reuseForks>true</reuseForks></configuration>
+    </plugin>
+  </plugins></build>
+  <profiles><profile><id>failsafe</id><build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><configuration><skipTests>true</skipTests></configuration></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-failsafe-plugin</artifactId><version>3.5.2</version>
+      <configuration><argLine>@{argLine} ${sqlTraceAgent}</argLine><includes><include>**/JdbcCaptureTest.java</include></includes><forkCount>1</forkCount></configuration>
+      <executions><execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>
+    </plugin>
+  </plugins></build></profile></profiles>
+</project>

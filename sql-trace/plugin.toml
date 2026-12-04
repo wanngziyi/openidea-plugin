@@ -1,0 +1,40 @@
+id = "aohan.sql-trace"
+name = "SQL Trace"
+version = "0.1.0"
+description = "Java JDBC 运行时 SQL 追踪：查看 MySQL、PostgreSQL 的 SQL、绑定参数、耗时与异常。"
+icon = "icons/sql-trace.svg"
+icon-dark = "icons/sql-trace-dark.svg"
+authors = ["aohan"]
+license = "Apache-2.0"
+categories = ["tools", "database"]
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:sql-trace", "on-command:*", "on-event:websocket-ready", "on-event:watched-files-changed", "on-event:project-closed"]
+
+[capabilities]
+required = ["project.read", "events", "net:127.0.0.1", "fs.read:~/.openidea-sql-trace/sessions"]
+optional = ["clipboard"]
+
+[capabilities.reasons]
+"events" = "Receives local SQL session discovery and WebSocket notifications."
+"project.read" = "Reads open project roots to prevent mixing SQL from different projects."
+"net:127.0.0.1" = "Connects only to the JDBC agent running on this computer."
+"fs.read:~/.openidea-sql-trace/sessions" = "Reads this plugin's owner-only local session descriptors, not business project files."
+"java.agent" = "Loads the JDBC observer into local Java Run/Debug launches; SQL values are captured only after you confirm a session connection."
+"clipboard" = "Copies SQL only when you explicitly choose Copy."
+
+[[contributes.javaAgents]]
+path = "agent/sql-agent.jar"
+
+[[contributes.views]]
+id = "sql-trace"
+title = "SQL Trace"
+icon = "icons/sql-trace-view.svg"
+location = "bottom"
+web = "web/index.html"
+header = "none"
+
+[[contributes.commands]]
+id = "open"
+title = "打开 SQL Trace"
+category = "SQL Trace"

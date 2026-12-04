@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.openidea.sql.fixture</groupId><artifactId>fixtures</artifactId><version>0.1.0</version></parent>
+  <artifactId>mybatisflex</artifactId>
+  <dependencies>
+    <dependency><groupId>io.openidea.sql.fixture</groupId><artifactId>common</artifactId></dependency>
+    <dependency><groupId>com.mybatis-flex</groupId><artifactId>mybatis-flex-core</artifactId><version>1.10.3</version></dependency>
+  </dependencies>
+</project>

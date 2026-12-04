@@ -1,0 +1,37 @@
+# Rust build output
+/target/
+
+# Generated plugin artifacts
+/dist/
+/agent/
+/web/
+*.oiplugin
+
+# Node dependencies and generated frontend output
+/node_modules/
+
+# Java / Maven build output
+/sql-agent/target/
+/integration-tests/**/target/
+
+# Logs and JVM dumps
+*.log
+*.jfr
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# IDE and OS state
+.DS_Store
+.idea/
+.openidea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# Local environment and caches
+.env
+.env.*
+!.env.example
+.cache/

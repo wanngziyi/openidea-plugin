@@ -1,0 +1,25 @@
+# Build output
+/target/
+*.oiplugin
+
+# Logs and runtime dumps
+*.log
+*.jfr
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# IDE and OS state
+.DS_Store
+.idea/
+.openidea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# Local environment and caches
+.env
+.env.*
+!.env.example
+.cache/

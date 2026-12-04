@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQL Trace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><span class="mark">SQL</span><strong>Trace</strong></div>
+    <label class="session-label">会话<select id="session" aria-label="应用会话"><option value="">全部会话</option></select></label>
+    <button id="refresh" title="重新发现本机应用">刷新</button>
+    <button id="connect" class="primary">连接</button>
+    <button id="disconnect">断开</button>
+    <div class="spacer"></div>
+    <input id="search" type="search" placeholder="搜索 SQL 或参数…" aria-label="搜索SQL或参数">
+    <select id="database" aria-label="筛选数据库"><option value="">全部数据库</option><option value="mysql">MySQL</option><option value="postgresql">PostgreSQL</option></select>
+    <select id="outcome" aria-label="筛选执行结果"><option value="">全部结果</option><option value="success">成功</option><option value="error">失败</option></select>
+    <button id="follow" aria-pressed="true" title="只控制滚动，不停止采集">自动滚动</button>
+    <button id="clear">清空</button>
+    <button id="help" aria-expanded="false">接入说明</button>
+  </header>
+  <div class="statusbar"><span id="connection-state">正在发现会话</span><span id="counts">0 条记录</span><span id="loss"></span><span class="privacy">仅本机 · 不执行 SQL</span></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section id="help-panel" hidden>
+    <h2>把 Agent 加入实际执行 SQL 的 JVM</h2>
+    <p>直接 Java / Spring Boot / JAR Application：插件启用并授权 <code>java.agent</code> 后，<strong>普通运行 / 调试</strong>自动加载 Agent，不需要专用启动菜单。已经运行的 JVM 需下次重新启动才会加载。</p>
+    <p>启动控制台应出现 <code>SQL_TRACE_AGENT_READY protocol=1</code>，之后本面板会自动发现会话；也可点击刷新。没有该标记时检查设置 → 插件中的启用状态、<code>java.agent</code> 授权及 Agent 哈希；如出现 <code>SQL_TRACE_AGENT_INIT_FAILED</code>，请检查其错误类型。</p>
+    <p>自动加载不等于自动采集参数：确认连接会话后才传输 SQL 参数。禁用插件或撤销 <code>java.agent</code> 权限可停止后续启动的自动加载；当前 JVM 中已加载的 Agent 不会自动卸载。</p>
+    <p>Maven 应用：向 Spring Boot 的 <code>spring-boot.run.agents</code> 添加插件包内的 <code>agent/sql-agent.jar</code>。保留原 Agent 列表。</p>
+    <p>Maven 测试：向 Surefire / Failsafe 的测试 JVM <code>argLine</code> 追加 <code>-javaagent:&lt;JAR绝对路径&gt;</code>，保留 JaCoCo、调试及其他参数。<code>forkCount=0</code> 不产生子 JVM。</p>
+    <p>不是把 Agent 只加到 <code>MAVEN_OPTS</code>。不同项目的 POM/profile 可能覆盖 CLI 属性，请核对实际 JVM 参数。</p>
+    <p>历史只保留在内存，插件重载会清空。流/LOB、缺失参数、时区歧义会明确标注为部分还原。</p>
+  </section>
+  <main class="workspace">
+    <section class="list-pane" aria-label="SQL执行列表">
+      <div class="list-heading"><span>时间</span><span>耗时</span><span>结果</span><span>SQL</span></div>
+      <div id="list-scroll" tabindex="0" role="grid" aria-label="SQL执行记录">
+        <div id="list-space"><div id="list-rows"></div></div>
+        <div id="empty" class="empty">
+          <div class="empty-icon">⌁</div>
+          <h2>等待 JDBC 执行</h2>
+          <p>普通运行/调试后自动发现应用会话。<br>选择并确认连接后，才开始采集 SQL 和参数。</p>
+        </div>
+      </div>
+    </section>
+    <section class="detail-pane" aria-label="SQL详情">
+      <div class="detail-heading">
+        <nav aria-label="详情标签"><button class="tab active" data-tab="sql">SQL</button><button class="tab" data-tab="template">模板</button><button class="tab" data-tab="parameters">参数</button><button class="tab" data-tab="error">异常</button><button class="tab" data-tab="batch">批处理</button></nav>
+        <button id="copy" disabled>复制展示 SQL</button>
+      </div>
+      <div id="detail-meta">选中一条执行记录</div>
+      <div id="completeness" hidden></div>
+      <div id="detail-content"><pre id="sql-text" tabindex="0"></pre><div id="parameter-table" hidden></div><div id="batch-content" hidden></div></div>
+      <footer>JDBC 模板 + 绑定参数的展示文本 · 不是数据库网络协议原文</footer>
+    </section>
+  </main>
+  <dialog id="confirm-dialog">
+    <h2>连接 SQL 采集会话？</h2>
+    <p>本会话会显示 SQL 和绑定参数，可能包含业务敏感值。数据只在本机传输，不上传、不自动保存或执行。</p>
+    <p id="confirm-session"></p>
+    <div class="dialog-actions"><button id="cancel-connect">取消</button><button id="confirm-connect" class="primary">确认显示参数并连接</button></div>
+  </dialog>
+  <dialog id="copy-dialog">
+    <h2>复制不完整的展示 SQL？</h2>
+    <p>记录存在缺失或截断，不能把它当作可直接重放的 SQL。模板和参数可以分别复制。</p>
+    <div class="dialog-actions"><button id="cancel-copy">取消</button><button id="confirm-copy">仍然复制</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
